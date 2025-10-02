@@ -27,7 +27,7 @@ export function LeftPanel() {
   return (
     <TooltipProvider>
       <div className="flex h-full">
-        <div className="flex flex-col items-center gap-4 bg-card p-2">
+        <div className="flex flex-col items-center gap-4 bg-card p-2 border-r">
           {Object.entries(panels).map(([key, { icon: Icon, label }]) => (
             <Tooltip key={key}>
               <TooltipTrigger asChild>
@@ -46,7 +46,7 @@ export function LeftPanel() {
             </Tooltip>
           ))}
         </div>
-        <div className="w-72 bg-card/80 flex flex-col">
+        <div className="flex-1 bg-card/80 flex flex-col overflow-hidden">
           <div className="p-4 border-b">
             <h2 className="text-lg font-semibold">{panels[activePanel]?.label}</h2>
           </div>

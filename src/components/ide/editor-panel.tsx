@@ -1,68 +1,18 @@
 "use client";
 
-import { useState } from 'react';
+import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { X } from "lucide-react";
 import { Button } from '@/components/ui/button';
-
-const openFilesData = [
-  { 
-    id: 'page.tsx', 
-    name: 'page.tsx', 
-    content: `import { IDE } from "@/components/ide/ide";
-
-export default function Home() {
-  return <IDE />;
-}`
-  },
-  { 
-    id: 'globals.css', 
-    name: 'globals.css', 
-    content: `@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root {
-    --background: 220 20% 95%;
-    --foreground: 220 20% 10%;
-  }
-}`
-  },
-  { 
-    id: 'header.tsx', 
-    name: 'header.tsx', 
-    content: `export function Header() {
-  return (
-    <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-16 lg:px-6">
-      // Header content
-    </header>
-  );
-}`
-  },
-];
+import { useFiles } from '@/contexts/FileContext';
 
 export function EditorPanel() {
-  const [openFiles, setOpenFiles] = useState(openFilesData);
-  const [activeTab, setActiveTab] = useState(openFilesData[0].id);
-  const [fileContents, setFileContents] = useState(
-    Object.fromEntries(openFilesData.map(f => [f.id, f.content]))
-  );
+  const { openFiles, activeFile, setActiveFile, closeFile, fileContents, updateFileContent } = useFiles();
 
   const handleCloseTab = (e: React.MouseEvent, fileId: string) => {
     e.stopPropagation();
-    const newOpenFiles = openFiles.filter(f => f.id !== fileId);
-    setOpenFiles(newOpenFiles);
-    if (activeTab === fileId && newOpenFiles.length > 0) {
-      setActiveTab(newOpenFiles[0].id);
-    } else if (newOpenFiles.length === 0) {
-      setActiveTab('');
-    }
+    closeFile(fileId);
   };
-
-  const handleContentChange = (fileId: string, content: string) => {
-    setFileContents(prev => ({...prev, [fileId]: content}));
-  }
 
   if (openFiles.length === 0) {
     return (
@@ -75,7 +25,7 @@ export function EditorPanel() {
 
   return (
     <div className="flex-1 flex flex-col bg-background">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
+      <Tabs value={activeFile || ''} onValueChange={setActiveFile} className="flex-1 flex flex-col">
         <TabsList className="bg-card/80 rounded-none justify-start border-b h-11 p-0 px-2 gap-2">
           {openFiles.map((file) => (
             <div key={file.id} className="relative group">
@@ -99,8 +49,8 @@ export function EditorPanel() {
         {openFiles.map((file) => (
           <TabsContent key={file.id} value={file.id} className="flex-1 flex flex-col mt-0">
             <textarea
-                value={fileContents[file.id]}
-                onChange={(e) => handleContentChange(file.id, e.target.value)}
+                value={fileContents[file.id] || ''}
+                onChange={(e) => updateFileContent(file.id, e.target.value)}
                 className="flex-1 w-full p-4 bg-background font-code text-sm outline-none resize-none leading-relaxed tracking-wide"
                 spellCheck="false"
             />
