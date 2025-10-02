@@ -3,12 +3,11 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Bot, MonitorPlay, TerminalSquare } from 'lucide-react';
+import { Bot, MonitorPlay } from 'lucide-react';
 import { ChatPanel } from './chat-panel';
 import { PreviewPanel } from './preview-panel';
-import { TerminalPanel } from './terminal-panel';
 
-type Panel = 'chat' | 'preview' | 'terminal';
+type Panel = 'chat' | 'preview';
 
 export function RightPanel() {
   const [activePanel, setActivePanel] = useState<Panel>('chat');
@@ -16,7 +15,6 @@ export function RightPanel() {
   const panels = {
     chat: { icon: Bot, label: 'AI Chat', component: <ChatPanel /> },
     preview: { icon: MonitorPlay, label: 'Live Preview', component: <PreviewPanel /> },
-    terminal: { icon: TerminalSquare, label: 'Terminal', component: <TerminalPanel /> },
   };
 
   const renderPanel = () => {
@@ -26,7 +24,7 @@ export function RightPanel() {
   return (
     <TooltipProvider>
       <div className="flex h-full">
-        <div className="w-[30rem] bg-card/60 flex flex-col">
+        <div className="w-full bg-card/60 flex flex-col">
           <div className="p-2 border-b flex items-center justify-between">
             <h2 className="text-lg font-semibold ml-2">{panels[activePanel]?.label}</h2>
             <div className="flex items-center gap-1">
