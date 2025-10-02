@@ -84,13 +84,16 @@ export function EditorPanel() {
               className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-background data-[state=active]:shadow-none hover:bg-muted/50 transition-none flex items-center gap-2 pr-1"
             >
               {file.name}
-              <Button 
+              <Button
+                asChild
                 variant="ghost" 
                 size="icon" 
                 className="h-5 w-5 rounded-md hover:bg-muted"
                 onClick={(e) => handleCloseTab(e, file.id)}
               >
-                <X className="h-3.5 w-3.5" />
+                <span>
+                  <X className="h-3.5 w-3.5" />
+                </span>
               </Button>
             </TabsTrigger>
           ))}
