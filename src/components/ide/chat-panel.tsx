@@ -13,14 +13,28 @@ const initialMessages = [
         sender: 'ai',
         text: "Hello! I'm Synapse, your AI coding partner. How can I assist you today? You can ask me to generate code, refactor a function, or explain a concept.",
     },
-    {
-        sender: 'user',
-        text: "Create a simple Python script to fetch data from the JSONPlaceholder API and print the titles of the posts.",
-    },
-    {
-        sender: 'ai',
-        text: "Certainly! Here is a Python script using the `requests` library to fetch and print post titles. It includes error handling for robustness.",
-        code: `import requests
+]
+
+export function ChatPanel() {
+  const [messages, setMessages] = useState(initialMessages);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSend = () => {
+    if (input.trim()) {
+      const userMessage = { sender: 'user', text: input.trim() };
+      setMessages(prev => [...prev, userMessage]);
+      setInput('');
+      setIsLoading(true);
+
+      // Mock AI response logic
+      setTimeout(() => {
+        let aiResponse;
+        if (input.toLowerCase().includes('create a python script')) {
+          aiResponse = {
+            sender: 'ai',
+            text: "Certainly! Here is a Python script using the `requests` library to fetch and print post titles. It includes error handling for robustness.",
+            code: `import requests
 
 def fetch_and_print_titles():
     api_url = "https://jsonplaceholder.typicode.com/posts"
@@ -38,21 +52,13 @@ def fetch_and_print_titles():
 
 if __name__ == "__main__":
     fetch_and_print_titles()`
-    }
-]
-
-export function ChatPanel() {
-  const [messages, setMessages] = useState(initialMessages);
-  const [input, setInput] = useState('');
-
-  const handleSend = () => {
-    if (input.trim()) {
-      setMessages([...messages, { sender: 'user', text: input.trim() }]);
-      setInput('');
-      // Mock AI response
-      setTimeout(() => {
-        setMessages(prev => [...prev, { sender: 'ai', text: 'I am processing your request... Here is a placeholder response.'}]);
-      }, 1000);
+          };
+        } else {
+            aiResponse = { sender: 'ai', text: 'I am processing your request... Here is a placeholder response.'};
+        }
+        setMessages(prev => [...prev, aiResponse]);
+        setIsLoading(false);
+      }, 1500);
     }
   };
 
@@ -87,12 +93,24 @@ export function ChatPanel() {
               )}
             </div>
           ))}
+          {isLoading && (
+            <div className="flex items-start gap-3">
+                <Avatar className="w-8 h-8 border">
+                  <AvatarFallback><BrainCircuit className="w-5 h-5 text-primary animate-pulse" /></AvatarFallback>
+                </Avatar>
+                <div className="max-w-[80%] space-y-2">
+                    <div className="rounded-lg p-3 text-sm bg-muted/50">
+                        <p className="animate-pulse">Thinking...</p>
+                    </div>
+                </div>
+            </div>
+          )}
         </div>
       </ScrollArea>
       <div className="p-4 border-t bg-card">
         <div className="relative">
           <Textarea
-            placeholder="Ask Synapse..."
+            placeholder="e.g., Create a python script to fetch data from an API..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
@@ -102,13 +120,14 @@ export function ChatPanel() {
               }
             }}
             className="pr-16 min-h-[60px]"
+            disabled={isLoading}
           />
           <Button
             type="submit"
             size="icon"
             className="absolute top-1/2 right-3 -translate-y-1/2"
             onClick={handleSend}
-            disabled={!input.trim()}
+            disabled={!input.trim() || isLoading}
           >
             <Send className="h-4 w-4" />
           </Button>
