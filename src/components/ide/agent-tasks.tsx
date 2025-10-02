@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -19,7 +20,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 
-type TaskStatus = "Pending" | "In Progress" | "Completed";
+type TaskStatus = "Pending" | "In Progress" | "Completed" | "Analyzing" | "Generating Code" | "Testing";
 
 interface Task {
   id: number;
@@ -32,20 +33,32 @@ const initialTasks: Task[] = [
   {
     id: 1,
     agent: "UX/UI Designer",
-    description: "Style the main App component in '/src/App.tsx'. Ensure CSS variables are used for all styles in '/src/styles.css', and apply these styles to the App component's elements by adding appropriate class names.",
-    status: "Pending",
+    description: "Design a responsive and intuitive layout for the main application component. Focus on a clean and modern aesthetic.",
+    status: "Completed",
   },
   {
     id: 2,
-    agent: "QA Engineer",
-    description: "Write end-to-end tests for the login flow using Playwright.",
-    status: "In Progress",
+    agent: "Frontend Developer",
+    description: "Implement the login form component with email/password fields and validation.",
+    status: "Generating Code",
   },
   {
     id: 3,
+    agent: "QA Engineer",
+    description: "Write end-to-end tests for the user authentication flow, covering successful login, failed login, and password recovery.",
+    status: "Testing",
+  },
+  {
+    id: 4,
     agent: "Backend Developer",
-    description: "Create a new API endpoint /api/users/{id} to fetch user details.",
-    status: "Completed",
+    description: "Create a new API endpoint /api/users/{id} to fetch user details, ensuring it is secure and performant.",
+    status: "In Progress",
+  },
+  {
+    id: 5,
+    agent: "Orchestrator",
+    description: "Coordinate agent tasks for building the initial project structure.",
+    status: "Analyzing",
   },
 ];
 
@@ -106,10 +119,13 @@ export function AgentTasks() {
     "Pending": "bg-yellow-500/20 text-yellow-700 dark:text-yellow-400 border-yellow-500/30",
     "In Progress": "bg-blue-500/20 text-blue-700 dark:text-blue-400 border-blue-500/30",
     "Completed": "bg-green-500/20 text-green-700 dark:text-green-400 border-green-500/30",
+    "Analyzing": "bg-purple-500/20 text-purple-700 dark:text-purple-400 border-purple-500/30",
+    "Generating Code": "bg-pink-500/20 text-pink-700 dark:text-pink-400 border-pink-500/30",
+    "Testing": "bg-teal-500/20 text-teal-700 dark:text-teal-400 border-teal-500/30",
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full animate-fade-in-up">
       <div className="p-4 space-y-4">
         <Textarea
           placeholder="Describe a new task for the AI agents..."
@@ -123,8 +139,8 @@ export function AgentTasks() {
         </Button>
       </div>
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {tasks.map((task) => (
-          <Card key={task.id} className="bg-muted/30">
+        {tasks.map((task, i) => (
+          <Card key={task.id} className="bg-muted/30 animate-fade-in-up" style={{animationDelay: `${i * 100}ms`}}>
             <CardHeader className="p-4">
               <CardTitle className="flex items-center justify-between text-base">
                 <div className="flex items-center gap-2">
@@ -182,3 +198,5 @@ export function AgentTasks() {
     </div>
   );
 }
+
+    

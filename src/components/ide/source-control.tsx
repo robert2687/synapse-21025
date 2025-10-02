@@ -1,10 +1,11 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
-import { GitBranch, GitCommit, GitPullRequest, ArrowUp, ArrowDown, FileDiff } from "lucide-react";
+import { GitBranch, GitCommit, GitPullRequest, ArrowUp, ArrowDown, FileDiff, Github } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const changedFiles = [
@@ -23,8 +24,28 @@ export function SourceControl() {
     });
   };
 
+  const handleClone = () => {
+    toast({
+      title: "Cloning Repository",
+      description: "Attempting to clone from the provided URL...",
+    });
+  }
+
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full animate-fade-in-up">
+      <div className="p-4 space-y-4">
+        <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Github className="w-4 h-4 text-primary" />
+              <span className="font-semibold">Clone from Repository</span>
+            </div>
+            <div className="flex gap-2">
+              <Input placeholder="https://github.com/user/repo.git" className="text-sm" />
+              <Button size="sm" onClick={handleClone}>Clone</Button>
+            </div>
+        </div>
+      </div>
+      <Separator />
       <div className="p-4 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -64,3 +85,5 @@ export function SourceControl() {
     </div>
   );
 }
+
+    

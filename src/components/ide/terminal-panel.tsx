@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -6,9 +7,13 @@ import { Wand2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const terminalOutput = [
-    { type: 'info', text: 'Starting development server...' },
-    { type: 'success', text: '✓ Compiled successfully in 1.2s' },
-    { type: 'info', text: 'Watching for file changes...' },
+    { type: 'info', text: 'Spawning agent process...' },
+    { type: 'info', text: '[Orchestrator] Analyzing user prompt: "Create a login page"' },
+    { type: 'info', text: '[Orchestrator] Task identified. Assigning to UX/UI Designer.' },
+    { type: 'success', text: '[UX/UI Designer] Task received. Generating wireframes and component design...' },
+    { type: 'success', text: '[UX/UI Designer] Design complete. Passing specifications to Frontend Developer.' },
+    { type: 'info', text: '[Orchestrator] Task assigned to Frontend Developer.' },
+    { type: 'success', text: '[Frontend Developer] Task received. Generating file: src/app/login/page.tsx' },
     { type: 'info', text: '[Linter] Running on 5 files...' },
     { 
       type: 'error', 
@@ -20,6 +25,9 @@ const terminalOutput = [
       text: 'Warning: Using `==` is not recommended, use `===` instead. (eqeqeq)',
       file: 'src/lib/utils.ts:25:10'
     },
+    { type: 'success', text: '[Frontend Developer] Code generation complete. Passing to QA Agent.'},
+    { type: 'info', text: '[QA Agent] Running tests on generated code...'},
+    { type: 'success', text: '[QA Agent] All tests passed!'},
     { type: 'prompt', text: 'synapse-ide> ' },
 ];
 
@@ -34,11 +42,11 @@ export function TerminalPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-black text-white font-code text-sm">
+    <div className="flex flex-col h-full bg-black text-white font-code text-sm animate-fade-in">
       <ScrollArea className="flex-1 p-4">
         <div className="space-y-2">
           {terminalOutput.map((line, index) => (
-            <div key={index} className="flex items-start">
+            <div key={index} className="flex items-start" style={{animation: `fadeInUp 0.5s ease-out ${index * 50}ms backwards`}}>
               {line.type === 'prompt' ? (
                 <>
                   <span className="text-green-400">{line.text}</span>
@@ -75,3 +83,5 @@ export function TerminalPanel() {
     </div>
   );
 }
+
+    
