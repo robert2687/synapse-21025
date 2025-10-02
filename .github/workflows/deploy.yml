@@ -1,4 +1,3 @@
-
 name: Firebase CI/CD
 
 on:
@@ -105,4 +104,31 @@ jobs:
           projectId: "${{ secrets.FIREBASE_PROJECT_ID }}"
           channelId: "pr-${{ github.event.pull_request.number }}"
 
-      - name
+      - name: Comment PR with Preview URL
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: firebase-preview
+          message: |
+            🚀 Firebase Hosting Preview (Node.js ${{ matrix.node-version }}) is ready!
+
+            🔗 **Preview URL:** ${{ steps.hosting_deploy.outputs.details_url }}
+
+  # --- Teardown job (runs once PR closes) ---
+  teardown:
+    if: github.event_name == 'pull_request' && github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm install -g firebase-tools
+
+      - name: Delete Hosting Preview Channel
+        run: |
+          firebase hosting:channel:delete pr-${{ github.event.pull_request.number }} --project $PROJECT_ID --force
+        env:
+          PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
