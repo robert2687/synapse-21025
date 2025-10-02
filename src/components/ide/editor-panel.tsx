@@ -78,13 +78,12 @@ export function EditorPanel() {
       <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
         <TabsList className="bg-card/80 rounded-none justify-start border-b h-11 p-0 px-2 gap-2">
           {openFiles.map((file) => (
-            <div key={file.id} className="relative group">
-              <TabsTrigger 
-                value={file.id}
-                className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-background data-[state=active]:shadow-none hover:bg-muted/50 transition-none flex items-center gap-2 pr-7"
-              >
-                {file.name}
-              </TabsTrigger>
+            <TabsTrigger 
+              key={file.id}
+              value={file.id}
+              className="h-full rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-background data-[state=active]:shadow-none hover:bg-muted/50 transition-none flex items-center gap-2 pr-7 group relative"
+            >
+              {file.name}
               <Button
                 variant="ghost" 
                 size="icon" 
@@ -93,7 +92,7 @@ export function EditorPanel() {
               >
                 <X className="h-3.5 w-3.5" />
               </Button>
-            </div>
+            </TabsTrigger>
           ))}
         </TabsList>
         {openFiles.map((file) => (
