@@ -5,6 +5,47 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 // --- MOCK FILE DATA ---
 const initialFileContent = {
+    'pipeline.json': `{
+  "name": "app-generation-pipeline",
+  "version": "1.0",
+  "stages": [
+    {
+      "id": "plan",
+      "agent": "planner",
+      "input": "user_prompt.md",
+      "output": "artifacts/plan.json",
+      "description": "Break down the user request into a tech stack, file tree, and dependencies."
+    },
+    {
+      "id": "generate",
+      "agent": "codegen",
+      "input": "artifacts/plan.json",
+      "output": "artifacts/generated/",
+      "description": "Generate React/Firebase code according to the plan."
+    },
+    {
+      "id": "validate",
+      "agent": "validator",
+      "input": "artifacts/generated/",
+      "output": "artifacts/logs/validation.log",
+      "description": "Run lint, type-check, and build to ensure code is production-ready."
+    },
+    {
+      "id": "package",
+      "agent": "packager",
+      "input": "artifacts/generated/",
+      "output": "repo-root/src/",
+      "description": "Copy validated files into src/, update package.json, and prepare for deploy."
+    },
+    {
+      "id": "deploy",
+      "agent": "publisher",
+      "input": "repo-root/",
+      "output": "artifacts/logs/deploy.log",
+      "description": "Deploy to Firebase Hosting or build Docker image."
+    }
+  ]
+}`,
     '.env.example': `
 # Firebase Project
 FIREBASE_PROJECT_ID=your-project-id
@@ -297,6 +338,7 @@ const initialProjectStructure: FileSystemNode[] = [
         },
       ],
     },
+    { id: 'pipeline.json', path: 'pipeline.json', name: 'pipeline.json', type: 'file', content: initialFileContent['pipeline.json'] },
     { id: 'Dockerfile', path: 'Dockerfile', name: 'Dockerfile', type: 'file', content: initialFileContent['Dockerfile'] },
     { id: 'README.md', path: 'README.md', name: 'README.md', type: 'file', content: initialFileContent['README.md'] },
     { id: 'package.json', path: 'package.json', name: 'package.json', type: 'file', content: initialFileContent['package.json'] },
@@ -380,5 +422,3 @@ export const useFiles = () => {
     }
     return context;
 };
-
-    
