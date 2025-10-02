@@ -91,9 +91,15 @@ export function AgentTasks() {
   };
   
   const handleSaveEdit = (taskId: number) => {
+    if (editingText.trim() === "") {
+      toast({ title: "Error", description: "Task description cannot be empty.", variant: "destructive" });
+      handleCancelEdit();
+      return;
+    }
     setTasks(tasks.map(task => task.id === taskId ? { ...task, description: editingText } : task));
     setEditingTaskId(null);
     setEditingText("");
+    toast({ title: "Task Updated", description: "The task has been successfully updated." });
   };
 
   const handleCancelEdit = () => {
@@ -106,6 +112,7 @@ export function AgentTasks() {
       e.preventDefault();
       handleSaveEdit(taskId);
     } else if (e.key === 'Escape') {
+      e.preventDefault();
       handleCancelEdit();
     }
   };
@@ -126,7 +133,7 @@ export function AgentTasks() {
 
   return (
     <div className="flex flex-col h-full animate-fade-in-up">
-      <div className="p-4 space-y-4">
+      <div className="p-4 space-y-4 border-b">
         <Textarea
           placeholder="Describe a new task for the AI agents..."
           value={newTaskDescription}
@@ -144,7 +151,7 @@ export function AgentTasks() {
             <CardHeader className="p-4">
               <CardTitle className="flex items-center justify-between text-base">
                 <div className="flex items-center gap-2">
-                  <Bot className="h-5 w-5 text-accent" />
+                  <Bot className="h-5 w-5 text-primary" />
                   <span>{task.agent}</span>
                 </div>
                 <Badge variant="outline" className={statusColors[task.status]}>{task.status}</Badge>
@@ -158,7 +165,7 @@ export function AgentTasks() {
                   onKeyDown={(e) => handleKeyDown(e, task.id)}
                   onBlur={() => handleSaveEdit(task.id)}
                   autoFocus
-                  className="text-sm"
+                  className="text-sm bg-background"
                 />
               ) : (
                 <p>{task.description}</p>
@@ -185,7 +192,7 @@ export function AgentTasks() {
                       </AlertDialogHeader>
                       <AlertDialogFooter>
                         <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={() => handleDelete(task.id)}>Delete</AlertDialogAction>
+                        <AlertDialogAction onClick={() => handleDelete(task.id)} className="bg-destructive hover:bg-destructive/90">Delete</AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>
                   </AlertDialog>
@@ -198,5 +205,3 @@ export function AgentTasks() {
     </div>
   );
 }
-
-    
