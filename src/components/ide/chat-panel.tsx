@@ -30,7 +30,35 @@ export function ChatPanel() {
       // Mock AI response logic
       setTimeout(() => {
         let aiResponse;
-        if (input.toLowerCase().includes('create a python script')) {
+        if (input.toLowerCase().includes('create a react component')) {
+          aiResponse = {
+            sender: 'ai',
+            text: "Of course! Here is a simple, modern React component for a user profile card. It's ready to be dropped into your project.",
+            code: `import React from 'react';
+
+const UserProfileCard = ({ user }) => (
+  <div style={{
+    fontFamily: 'sans-serif',
+    border: '1px solid #333',
+    borderRadius: '8px',
+    padding: '20px',
+    maxWidth: '300px',
+    backgroundColor: '#222',
+    color: '#eee'
+  }}>
+    <img 
+      src={user.avatarUrl} 
+      alt={user.name} 
+      style={{ width: '100px', height: '100px', borderRadius: '50%' }} 
+    />
+    <h2 style={{ marginTop: '10px' }}>{user.name}</h2>
+    <p style={{ color: '#aaa' }}>{user.title}</p>
+  </div>
+);
+
+export default UserProfileCard;`
+          };
+        } else if (input.toLowerCase().includes('create a python script')) {
           aiResponse = {
             sender: 'ai',
             text: "Certainly! Here is a Python script using the `requests` library to fetch and print post titles. It includes error handling for robustness.",
@@ -110,7 +138,7 @@ if __name__ == "__main__":
       <div className="p-4 border-t bg-card">
         <div className="relative">
           <Textarea
-            placeholder="e.g., Create a python script to fetch data from an API..."
+            placeholder="e.g., Create a React component for a profile card..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
