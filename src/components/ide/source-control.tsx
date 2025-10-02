@@ -1,11 +1,12 @@
 
 "use client";
 
+import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
-import { GitBranch, GitCommit, GitPullRequest, ArrowUp, ArrowDown, FileDiff, Github } from "lucide-react";
+import { GitBranch, GitCommit, GitPullRequest, ArrowUp, ArrowDown, FileDiff, Github, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const changedFiles = [
@@ -16,6 +17,8 @@ const changedFiles = [
 
 export function SourceControl() {
   const { toast } = useToast();
+  const [repoUrl, setRepoUrl] = useState('');
+  const [isCloning, setIsCloning] = useState(false);
 
   const handleAction = (action: string) => {
     toast({
@@ -24,12 +27,59 @@ export function SourceControl() {
     });
   };
 
-  const handleClone = () => {
+  const handleClone = async () => {
+    if (!repoUrl) {
+      toast({
+        variant: "destructive",
+        title: "No URL provided",
+        description: "Please enter a GitHub repository URL to clone.",
+      });
+      return;
+    }
+    
+    setIsCloning(true);
     toast({
-      title: "Cloning Repository",
-      description: "Attempting to clone from the provided URL...",
+      title: "Cloning Repository...",
+      description: "Attempting to fetch index.html from the main branch.",
     });
-  }
+
+    try {
+      // Example URL: https://github.com/user/repo
+      // Raw URL: https://raw.githubusercontent.com/user/repo/main/index.html
+      const url = new URL(repoUrl);
+      const path = url.pathname.split('/').filter(Boolean);
+      if (path.length < 2) throw new Error("Invalid GitHub repository URL.");
+      
+      const rawUrl = `https://raw.githubusercontent.com/${path[0]}/${path[1]}/main/index.html`;
+
+      const response = await fetch(rawUrl);
+
+      if (!response.ok) {
+        throw new Error(`Could not fetch index.html. Status: ${response.status}`);
+      }
+
+      const htmlContent = await response.text();
+
+      // In a real scenario, you'd update the file explorer and editor state
+      // For now, we'll just show a success message with the content.
+      console.log("Cloned HTML:", htmlContent);
+
+      toast({
+        title: "Clone Successful!",
+        description: "Fetched index.html and logged it to the console.",
+      });
+
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Clone Failed",
+        description: error.message || "An unknown error occurred.",
+      });
+    } finally {
+      setIsCloning(false);
+    }
+  };
+
 
   return (
     <div className="flex flex-col h-full animate-fade-in-up">
@@ -40,8 +90,16 @@ export function SourceControl() {
               <span className="font-semibold">Clone from Repository</span>
             </div>
             <div className="flex gap-2">
-              <Input placeholder="https://github.com/user/repo.git" className="text-sm" />
-              <Button size="sm" onClick={handleClone}>Clone</Button>
+              <Input 
+                placeholder="https://github.com/user/repo" 
+                className="text-sm"
+                value={repoUrl}
+                onChange={(e) => setRepoUrl(e.target.value)}
+                disabled={isCloning}
+              />
+              <Button size="sm" onClick={handleClone} disabled={isCloning}>
+                {isCloning ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Clone'}
+              </Button>
             </div>
         </div>
       </div>
