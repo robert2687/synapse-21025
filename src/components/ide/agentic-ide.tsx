@@ -15,15 +15,15 @@ export function AgenticIDE() {
     <div className="flex flex-col h-screen bg-background text-foreground font-body antialiased">
       <Header />
       <ResizablePanelGroup direction="horizontal" className="flex flex-1 border-t border-border overflow-hidden">
-        <ResizablePanel defaultSize={25} minSize={15}>
+        <ResizablePanel defaultSize={20} minSize={15} maxSize={25}>
           <LeftPanel />
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={45} minSize={25}>
+        <ResizablePanel minSize={30}>
             <EditorPanel />
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={30} minSize={20}>
+        <ResizablePanel defaultSize={25} minSize={20} maxSize={35}>
             <RightPanel />
         </ResizablePanel>
       </ResizablePanelGroup>
