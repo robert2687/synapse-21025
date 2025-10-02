@@ -23,7 +23,7 @@ export function AgenticIDE() {
             <EditorPanel />
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={25} minSize={20} maxSize={35}>
+        <ResizablePanel defaultSize={30} minSize={25} maxSize={40}>
             <RightPanel />
         </ResizablePanel>
       </ResizablePanelGroup>
